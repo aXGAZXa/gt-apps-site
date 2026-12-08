@@ -14,6 +14,8 @@ tracking.
 | `CNAME` | GitHub Pages setting for gt-apps.co.uk | this repo (don't remove it) |
 | `/who-goes-first/` | the Who Goes First? app | `games_night_spinner` repo, `site/who-goes-first/` |
 | `/pulse/privacy/` | Pulse's privacy policy, `F:\Pulse\docs\legal\privacy-policy.md` | **the Pulse repo**, then rebuild here (below) |
+| `pulse/icon.png` | Pulse's app icon, `game/branding/icon-1024.png` in the Pulse repo, scaled to 256 px | the Pulse repo, then re-scale here |
+| `tools/deploy/live/` | the deploy route (below) | **this repo** |
 
 Each app owns its own folder of pages (overview, privacy policy, support), kept
 next to its code so a release and its policy change together. Nothing is
@@ -62,23 +64,24 @@ policy's markdown:
     python _tools/build-pulse-privacy.py [path to privacy-policy.md]
 
 It publishes only the public policy, from the second `# Pulse privacy policy`
-heading to the first `# Appendix` heading; Appendices A to C (store answers,
-internal issues) are never written out, and the script stops if it can't find
-them. Placeholders in `[square brackets]` stay visibly marked, with a "Draft"
+heading to the first `# Appendix` heading or the end of the file (the internal
+appendices now live in their own files in Pulse's `docs/legal/`); it stops on
+any other top-level heading after the policy. Evidence keys (`[E1]`,
+`[E5, E6]`) are removed, as the policy's own note asks before publishing.
+`--effective "8 December 2026"` sets the published date when the source leaves
+it to the day a revision goes out. Placeholders in `[square brackets]` stay visibly marked, with a "Draft"
 banner, until they are filled in the source; the script lists any that remain.
 It also flags any gt-apps.com address: that domain belongs to another company.
 
-Published as a marked draft on 1 Nov 2026 (Gaz's decision, option B): the
-page is live with its placeholders showing and a "Draft: this policy is not
-final" banner. It carries `<meta name="robots" content="noindex">`, and nothing
-on the site links to it (not the home page, not the footer; the site has no
-sitemap), so only the app's link reaches it. Keep it that way until Gaz says
-otherwise.
+Published as a marked draft on 1 Nov 2026 (Gaz's option B: noindex, unlinked).
+Made a real public page on 8 Dec 2026 on Gaz's approval (T940): the RevenueCat
+revision of the policy (Pulse commit d3c4560d), effective 8 December 2026, no
+noindex, linked from Pulse's card on the home page. The ICO number is "to
+follow" in the policy's own words until it's on the ICO's register.
 
-To finalise: fill every placeholder in the policy (company number, registered
-office, ICO number, privacy email, email provider, effective date), commit it in
-the Pulse repo, rebuild here until the script reports no placeholders, check
-the page, then commit and push `main`. Pushing `main` is what publishes.
+To change it: change the policy in the Pulse repo and commit it there, rebuild
+here, check the page and that the script reports no placeholders, commit
+naming the Pulse commit, then deploy (below).
 
 ## Contact form
 
@@ -99,3 +102,22 @@ README); the CSS custom properties at the top of `style.css` match it. The font 
 ## Preview locally
 
 `python -m http.server 8000` in this folder, then open http://localhost:8000/.
+
+## Deploying
+
+GitHub Pages publishes `main` (there is no build step; it is not Vercel), so
+deploying is pushing `main` and checking it's live. `tools/deploy/live/deploy.sh`
+does all of it, and is registered with Calder as this repository's deploy
+target (`repository-script`, `tools/deploy/live/deploy.sh`, declared by
+`tools/deploy/live/target.json`):
+
+1. fast-forwards `origin/main` to the commit it runs at (never forces; stops
+   if origin has commits it lacks, or the checkout isn't clean);
+2. waits (up to `WAIT_SECONDS`, 600) until the live `index.html`, `style.css`,
+   `pulse/privacy/index.html`, `who-goes-first/privacy.html` and `app-ads.txt`
+   are byte-for-byte that commit's (a cache-busting query skips the CDN cache);
+3. checks every URL in "URLs that must keep working" answers 200.
+
+By hand: `bash tools/deploy/live/deploy.sh` from a clean checkout of `main`
+(`DRY=1` checks without pushing). `tools/` is kept off the published site by
+`_config.yml`.

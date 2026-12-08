@@ -2,12 +2,20 @@
 """Build pulse/privacy/index.html from Pulse's privacy policy (markdown).
 
 Usage: python _tools/build-pulse-privacy.py [path/to/privacy-policy.md]
+                                          [--effective "8 December 2026"]
        (default F:/Pulse/docs/legal/privacy-policy.md)
+
+Evidence keys ([E1], [E5, E6, E12]: pointers into Pulse's privacy assessment)
+are removed, as the policy's note asks before publishing. --effective sets the
+published effective date when the source leaves it to "the day this revision
+is published"; without it the source's own date is used.
 
 Publishes ONLY the public policy: everything from the second top-level
 "# Pulse privacy policy" heading (the first is the draft note above it) up to
-the first "# Appendix" heading. Appendices A to C are internal and are never
-written out; the script stops with an error if it can't find where they start.
+the first "# Appendix" heading, or the end of the file (since December 2026 the
+internal appendices live in their own files). Appendices are never written out;
+the script stops on any other top-level heading after the policy, or if
+internal wording appears in the public part.
 
 Placeholders in [square brackets] (not links) are kept and marked visibly, and
 a draft banner is shown while any remain. Any address on gt-apps.com is marked
@@ -91,16 +99,24 @@ def slug(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
 
 
+EVIDENCE = re.compile(r"\s*\[E\d+(?:,\s*E\d+)*\]")
+
+
+def without_evidence(line: str) -> str:
+    """Drop the policy's evidence keys; they point into an internal document."""
+    return EVIDENCE.sub("", line)
+
+
 def public_part(md: str) -> list[str]:
     lines = md.replace("\r\n", "\n").split("\n")
     starts = [i for i, l in enumerate(lines) if re.fullmatch(r"#\s+Pulse privacy policy\s*", l)]
     if len(starts) < 2:
         sys.exit("!! expected the draft note's heading and then the policy's own '# Pulse privacy policy'")
     start = starts[1] + 1
-    ends = [i for i in range(start, len(lines)) if re.match(r"#\s+Appendix\b", lines[i])]
-    if not ends:
-        sys.exit("!! no '# Appendix' heading found: refusing to guess where the public policy ends")
-    body = lines[start:ends[0]]
+    tops = [i for i in range(start, len(lines)) if re.match(r"#\s+\S", lines[i])]
+    if tops and not re.match(r"#\s+Appendix\b", lines[tops[0]]):
+        sys.exit(f"!! unexpected top-level heading after the policy: {lines[tops[0]]!r}")
+    body = [without_evidence(l) for l in lines[start:tops[0] if tops else len(lines)]]
     while body and body[-1].strip() in ("", "---"):
         body.pop()
     joined = "\n".join(body)
@@ -110,7 +126,7 @@ def public_part(md: str) -> list[str]:
     return body
 
 
-def render(body: list[str]) -> tuple[str, str, list[tuple[str, str]]]:
+def render(body: list[str], effective: str | None) -> tuple[str, str, list[tuple[str, str]]]:
     meta, parts, toc = [], [], []
     i, n = 0, len(body)
     para: list[str] = []
@@ -132,7 +148,8 @@ def render(body: list[str]) -> tuple[str, str, list[tuple[str, str]]]:
             flush(); i += 1; continue
         if m := re.match(r"\*\*(Effective date|Version):\*\*\s*(.*)", s):
             flush()
-            meta.append(f"<span>{m.group(1)}: {inline(m.group(2))}</span>")
+            value = effective if (m.group(1) == "Effective date" and effective) else m.group(2)
+            meta.append(f"<span>{m.group(1)}: {inline(value)}</span>")
             i += 1; continue
         if m := re.match(r"(#{2,4})\s+(.*)", s):
             flush()
@@ -179,7 +196,6 @@ PAGE = """<!doctype html>
   <meta name="description" content="Privacy policy for Pulse, the rhythm game for iPhone and Android by GT-Apps. Your progress stays on your phone: no accounts, no adverts, no tracking.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="robots" content="noindex">
   <meta name="theme-color" content="#1c1d1f">
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="../../favicon.png">
@@ -245,10 +261,17 @@ BANNER = """      <div class="draft-banner" role="note">
 
 
 def main() -> None:
-    src = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_SRC
+    args, effective = sys.argv[1:], None
+    if "--effective" in args:
+        at = args.index("--effective")
+        if at + 1 >= len(args):
+            sys.exit("!! --effective needs a date, e.g. --effective \"8 December 2026\"")
+        effective = args[at + 1]
+        del args[at:at + 2]
+    src = Path(args[0]) if args else DEFAULT_SRC
     raw = src.read_bytes()
     body_lines = public_part(raw.decode("utf-8"))
-    meta, body, toc = render(body_lines)
+    meta, body, toc = render(body_lines, effective)
     toc_html = "\n".join(
         '          <li><a href="#%s">%s</a></li>' % (sid, inline(re.sub(r"^\d+\.\s*", "", t))) for sid, t in toc)
     page = PAGE.format(
@@ -263,7 +286,8 @@ def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8", newline="\n")
     print(f"== {OUT.relative_to(ROOT)} <- {src} (sha256 {hashlib.sha256(raw).hexdigest()[:16]})")
-    print(f"   sections: {len(toc)}; placeholders still to fill: {len(placeholders)}")
+    print(f"   sections: {len(toc)}; effective date: {effective or 'as in the source'}; "
+          f"placeholders still to fill: {len(placeholders)}")
     for p in dict.fromkeys(placeholders):
         print(f"     [{p}]")
     if flags:
