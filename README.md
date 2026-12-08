@@ -13,6 +13,7 @@ tracking.
 | `app-ads.txt` | the studio (ad networks read it from the developer's domain, for every app) | **this repo** |
 | `CNAME` | GitHub Pages setting for gt-apps.co.uk | this repo (don't remove it) |
 | `/who-goes-first/` | the Who Goes First? app | `games_night_spinner` repo, `site/who-goes-first/` |
+| `/pulse/`, `/pulse/support/` | Pulse's overview and support pages, written from Pulse's store listing (only what the build has) | **this repo**, until Pulse has its own `site/` folder; store badges and screenshots wait in `<template>` blocks in `pulse/index.html` |
 | `/pulse/privacy/` | Pulse's privacy policy, `F:\Pulse\docs\legal\privacy-policy.md` | **the Pulse repo**, then rebuild here (below) |
 | `pulse/icon.png` | Pulse's app icon, `game/branding/icon-1024.png` in the Pulse repo, scaled to 256 px | the Pulse repo, then re-scale here |
 | `tools/deploy/live/` | the deploy route (below) | **this repo** |
@@ -52,6 +53,8 @@ The store listings and ad networks link to these, so never move or rename them:
 - `/who-goes-first/support.html`
 - `/pulse/privacy/` (and `/pulse/privacy`, which redirects to it): Pulse's
   privacy URL in the app, App Store Connect and the Play Console
+- `/pulse/` and `/pulse/support/` (and `/pulse`, `/pulse/support`): Pulse's
+  website and Apple Support URL in the store listings; `/pulse/icon.png`
 - `/favicon.png`, `/apple-touch-icon.png`, `/who-goes-first/icon.png`,
   `/who-goes-first/apple-touch-icon.png`
 
@@ -114,7 +117,8 @@ target (`repository-script`, `tools/deploy/live/deploy.sh`, declared by
 1. fast-forwards `origin/main` to the commit it runs at (never forces; stops
    if origin has commits it lacks, or the checkout isn't clean);
 2. waits (up to `WAIT_SECONDS`, 600) until the live `index.html`, `style.css`,
-   `pulse/privacy/index.html`, `who-goes-first/privacy.html` and `app-ads.txt`
+   the three Pulse pages (`pulse/index.html`, `pulse/support/index.html`,
+   `pulse/privacy/index.html`), `who-goes-first/privacy.html` and `app-ads.txt`
    are byte-for-byte that commit's (a cache-busting query skips the CDN cache);
 3. checks every URL in "URLs that must keep working" answers 200.
 

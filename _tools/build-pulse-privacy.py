@@ -246,7 +246,7 @@ PAGE = """<!doctype html>
     <!-- TODO (company): GT APPS LTD is applied for (Companies House ref 120-073083), no company number yet. Don't add "Ltd" until it is issued; then show "GT APPS LTD, registered in England and Wales, company number <number>" here. -->
     <div class="wrap">
       <p>© 2026 GT-Apps</p>
-      <p class="footer-links"><a href="../../who-goes-first/privacy.html">Who Goes First? privacy</a> <a href="./" aria-current="page">Pulse privacy</a></p>
+      <p class="footer-links"><a href="../">Pulse</a> <a href="../support/">Support</a> <a href="./" aria-current="page">Privacy</a></p>
     </div>
   </footer>
 </body>

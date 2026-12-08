@@ -26,10 +26,12 @@ COMMIT="$(git rev-parse "${DEPLOY_COMMIT:-HEAD}^{commit}")"
 SHORT="${COMMIT:0:8}"
 
 # Files compared byte for byte with the commit once Pages has published it.
-LIVE_FILES=(index.html style.css pulse/privacy/index.html who-goes-first/privacy.html app-ads.txt)
+LIVE_FILES=(index.html style.css pulse/index.html pulse/support/index.html pulse/privacy/index.html
+            who-goes-first/privacy.html app-ads.txt)
 # URLs that must answer 200 (README "URLs that must keep working").
 MUST_WORK=(/ /app-ads.txt /who-goes-first/ /who-goes-first/privacy.html /who-goes-first/support.html
-           /pulse/privacy/ /pulse/privacy /favicon.png /apple-touch-icon.png /who-goes-first/icon.png)
+           /pulse/ /pulse /pulse/support/ /pulse/support /pulse/privacy/ /pulse/privacy /pulse/icon.png
+           /favicon.png /apple-touch-icon.png /who-goes-first/icon.png)
 
 say() { printf '%s\n' "$*"; }
 progress() { printf '::deploy progress step=%s done=%s total=3 note="%s"\n' "$1" "$2" "$3"; }
