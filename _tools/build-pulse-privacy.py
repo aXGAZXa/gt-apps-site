@@ -27,6 +27,7 @@ paragraphs, bullet lists, pipe tables, bold, links).
 import hashlib
 import html
 import re
+import runpy
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -243,7 +244,6 @@ PAGE = """<!doctype html>
   </main>
 
   <footer class="site-footer">
-    <!-- TODO (company): GT APPS LTD is applied for (Companies House ref 120-073083), no company number yet. Don't add "Ltd" until it is issued; then show "GT APPS LTD, registered in England and Wales, company number <number>" here. -->
     <div class="wrap">
       <p>© 2026 GT-Apps</p>
       <p class="footer-links"><a href="../">Pulse</a> <a href="../support/">Support</a> <a href="./" aria-current="page">Privacy</a></p>
@@ -285,6 +285,7 @@ def main() -> None:
     )
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8", newline="\n")
+    runpy.run_path(str(ROOT / '_tools/build-site.py'))['decorate'](OUT)
     print(f"== {OUT.relative_to(ROOT)} <- {src} (sha256 {hashlib.sha256(raw).hexdigest()[:16]})")
     print(f"   sections: {len(toc)}; effective date: {effective or 'as in the source'}; "
           f"placeholders still to fill: {len(placeholders)}")

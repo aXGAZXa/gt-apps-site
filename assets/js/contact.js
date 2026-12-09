@@ -162,7 +162,7 @@
       }).then(function (res) {
         if (res.ok) {
           form.reset();
-          status.textContent = "Thank you. Your message has been sent, and we’ll reply by email.";
+          status.textContent = "Thank you. Your message has been accepted for sending. We’ll reply by email.";
           return;
         }
         if (res.status === 429) {

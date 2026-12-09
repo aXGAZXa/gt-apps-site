@@ -1,0 +1,35 @@
+/* Shared, static studio navigation and statutory footer across every product. */
+.studio-header { background: #1c1d1f; color: #fff; border-bottom: 1px solid #34363a; }
+.studio-nav { width: min(100% - 2.5rem, 78rem); margin: auto; padding: 1.2rem 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.studio-brand { font: 600 1.3rem system-ui, sans-serif; color: #fff; text-decoration: none; }
+.studio-header nav { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; padding: 0; border: 0; background: none; }
+.studio-header nav a { color: #d6d7db; font: 500 .85rem/1.6 system-ui, sans-serif; text-decoration: none; padding-block: .65rem; }
+.company-footer { background: #1c1d1f; color: #b6b8bd; padding: 2rem 1.25rem; border-top: 1px solid #34363a; text-align: left; font: .8rem/1.7 system-ui, sans-serif; }
+.company-footer > div { max-width: 78rem; margin: auto; }
+.company-footer p { max-width: none; margin: 0 0 .5rem; }
+.company-footer .company-details { font-size: .75rem; }
+.company-footer nav { display: flex; gap: .3rem 1.4rem; flex-wrap: wrap; padding: .4rem 0 0; background: none; border: 0; justify-content: start; }
+.company-footer a { color: #d6d7db; padding-block: .35rem; }
+.skip { position: absolute; top: -6rem; left: 1rem; z-index: 20; padding: .6rem 1rem; background: #fff; color: #141517; }
+.skip:focus { top: 1rem; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #9e6b00; outline-offset: 4px; }
+.studio-header a:focus-visible, .company-footer a:focus-visible, .refresh a:focus-visible { outline-color: #fff; }
+p, li, td, a { overflow-wrap: anywhere; }
+.safety { border-left: 3px solid #e9bc71; padding: .6rem 1rem; font-size: .9rem; color: #e4e5e7; }
+.faq details { padding: 1rem 0; border-bottom: 1px solid #555; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.portrait-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.portrait-gallery figure { margin: 0; }
+.portrait-gallery img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.portrait-gallery figcaption { margin-top: .5rem; font-size: .85rem; }
+.feature-image img { aspect-ratio: 16 / 9 !important; object-fit: contain !important; }
+.secondary-game .game-preview { width: 140px; height: auto; border-radius: 10px; }
+.secondary-game > div { min-width: 0; }
+@media (max-width: 35rem) {
+  .studio-nav { gap: .35rem; }
+  .studio-header nav { width: 100%; gap: .2rem 1rem; }
+  .studio-header nav a { font-size: .8rem; }
+  .portrait-gallery { grid-template-columns: 1fr; max-width: 280px; margin: auto; }
+  .refresh h1 { font-size: clamp(2.4rem, 10vw, 3.5rem); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

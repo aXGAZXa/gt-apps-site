@@ -1,0 +1,56 @@
+{
+  "source_commit": "28ab5978585dc0657a82ffb8876532b30368b427",
+  "source": "game/content/manifest.json; game/content/packs/*/pack.json; songs/*/song.json",
+  "packs": [
+    {
+      "name": "Electric Dreams",
+      "songs": [
+        "Neon Mist",
+        "Afterglow",
+        "Summer Storm"
+      ],
+      "image": "neon_mist",
+      "free": true
+    },
+    {
+      "name": "Storytelling",
+      "songs": [
+        "Sunday Morning Kind of Girl",
+        "Lemonade Stand",
+        "Some Other Saturday"
+      ],
+      "image": "lemonade_stand",
+      "free": false
+    },
+    {
+      "name": "Heart and Soul",
+      "songs": [
+        "Coming Home Singing",
+        "Somewhere Out There",
+        "Still in the Fight"
+      ],
+      "image": "somewhere_out_there",
+      "free": false
+    },
+    {
+      "name": "Misspent Youth",
+      "songs": [
+        "Kickflip Summer",
+        "Not Sorry",
+        "Background Noise"
+      ],
+      "image": "kickflip_summer",
+      "free": false
+    },
+    {
+      "name": "Epic",
+      "songs": [
+        "Hollow Light",
+        "More Than August",
+        "Gods of the Aftermath"
+      ],
+      "image": "gods_of_the_aftermath",
+      "free": false
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "company": {"name": "GT APPS LTD", "number": "17556706", "jurisdiction": "England and Wales", "office": "16 Stone Street, Milnrow, Rochdale, OL16 4JA"},
+  "products": [
+    {"name": "Pulse", "url": "/pulse/", "support": "/pulse/support/", "privacy": "/pulse/privacy/", "icon": "/pulse/icon.png", "ios": "coming soon", "android": "coming soon", "description": "Every song is a story.", "screenshots": ["neon-mist", "lemonade-stand", "kickflip-summer"]},
+    {"name": "Who Goes First?", "url": "/who-goes-first/", "support": "/who-goes-first/support.html", "privacy": "/who-goes-first/privacy.html", "icon": "/who-goes-first/icon.png", "ios": "coming soon", "android": "coming soon", "description": "Settle it with a spin.", "screenshots": ["01_result", "02_spinning", "03_lineup"]}
+  ]
+}

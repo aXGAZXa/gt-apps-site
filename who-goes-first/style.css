@@ -124,3 +124,7 @@ footer {
   padding: 24px 16px 40px;
   border-top: 1px solid var(--rule);
 }
+
+/* Clear link contrast on the light product theme. */
+a { color: #0954b8; }
+@media (prefers-color-scheme: dark) { a { color: #83bdff; } }

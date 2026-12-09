@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gt-apps.co.uk/sitemap.xml

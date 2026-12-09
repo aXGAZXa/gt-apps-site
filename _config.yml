@@ -1,3 +1,5 @@
 exclude:
   - tools
   - tests
+  - build-log.json
+  - docs
