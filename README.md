@@ -13,7 +13,8 @@ tracking.
 | `app-ads.txt` | the studio (ad networks read it from the developer's domain, for every app) | **this repo** |
 | `CNAME` | GitHub Pages setting for gt-apps.co.uk | this repo (don't remove it) |
 | `/who-goes-first/` | the Who Goes First? app | `games_night_spinner` repo, `site/who-goes-first/` |
-| `/pulse/`, `/pulse/support/` | Pulse's overview and support pages, written from Pulse's store listing (only what the build has) | **this repo**, until Pulse has its own `site/` folder; store badges and screenshots wait in `<template>` blocks in `pulse/index.html` |
+| `/pulse/`, `/pulse/support/`, `/pulse/listen/` | Pulse's product, support and soundtrack pages | **this repo**, until Pulse has its own `site/` folder |
+| `assets/refresh.css`, `pulse/images/` | Studio/product layout and optimised Pulse artwork | **this repo**; see the refresh notes below |
 | `/pulse/privacy/` | Pulse's privacy policy, `F:\Pulse\docs\legal\privacy-policy.md` | **the Pulse repo**, then rebuild here (below) |
 | `pulse/icon.png` | Pulse's app icon, `game/branding/icon-1024.png` in the Pulse repo, scaled to 256 px | the Pulse repo, then re-scale here |
 | `tools/deploy/live/` | the deploy route (below) | **this repo** |
@@ -106,6 +107,36 @@ README); the CSS custom properties at the top of `style.css` match it. The font 
 ## Preview locally
 
 `python -m http.server 8000` in this folder, then open http://localhost:8000/.
+
+## Studio and Pulse refresh
+
+The home page and Pulse product/listening pages add `assets/refresh.css` over
+the existing `style.css`. Privacy, support and Who Goes First? retain their
+existing pages and styling. The home contact form and its script are unchanged.
+The site still has no build step or runtime dependencies.
+
+Pulse's key art, five pack scenes and three gameplay screenshots are WebP
+derivatives of the T938 store-assets/full graphics and Play phone screenshots.
+The soundtrack cover comes from Pulse's `game/branding/listen/pulse-soundtrack.png`.
+Source art is preserved in the Pulse project; website copies live in `pulse/images/`.
+
+`/pulse/listen/` is the stable URL for the app to open. Its direct Spotify,
+YouTube Music and Amazon Music album links come from Pulse's
+`game/branding/listen/listen.json`, checked on 9 December 2026. Apple Music and
+iTunes remain unlinked, visibly marked Coming soon. The page offers listening
+links only, without prices or purchase buttons. Update destinations here when
+they change; the app only needs the stable website URL. Changing the app to
+use it is separate Pulse repository work.
+
+The App Store and Google Play treatments on the product page are text-only
+Coming soon placeholders, deliberately inactive until the listings are live.
+At launch replace them with official store badges and the real app URLs;
+never link to guessed IDs. YouTube points to `https://www.youtube.com/@PulseGTApp`.
+
+Targeted checks: `python -m unittest discover -s tests/site -v` verifies the
+15-route deploy contract, local resources/anchors and listening destinations.
+`tests/` is excluded from GitHub Pages. Preview at desktop and phone widths
+before publishing. A local review commit does not authorise deployment.
 
 ## Deploying
 

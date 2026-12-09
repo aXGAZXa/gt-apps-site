@@ -12,6 +12,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/montserrat-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/refresh.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GT-Apps">
   <meta property="og:title" content="GT-Apps">
@@ -20,7 +21,7 @@
   <meta property="og:image" content="https://gt-apps.co.uk/assets/img/og-gt-apps.jpg">
   <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="studio refresh">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -37,75 +38,25 @@
   </header>
 
   <main id="main">
-    <div class="hero wrap">
-      <h1 class="wordmark"><b>GT-</b><span>Apps</span></h1>
-      <p>An independent studio making mobile games and apps.</p>
+    <div class="studio-hero wrap">
+      <p class="eyebrow">Independent by design</p>
+      <h1>Small studio.<br>Something <em>different.</em></h1>
+      <div class="hero-bottom"><p>Games to get lost in. Apps to come back to.<br>Carefully made, from the first idea to the last detail.</p><a class="text-link" href="#apps">Explore our work <span aria-hidden="true">↘</span></a></div>
     </div>
-
-    <section id="apps" aria-labelledby="apps-title">
+    <section id="apps" class="work-section" aria-labelledby="apps-title">
       <div class="wrap">
-        <p class="eyebrow">Apps</p>
-        <h2 id="apps-title">Made by GT-Apps</h2>
-
-        <div class="apps">
-          <article class="app" aria-labelledby="wgf-title">
-            <div class="app-head">
-              <img class="app-icon" src="who-goes-first/icon.png" alt="" width="72" height="72">
-              <div>
-                <h3 id="wgf-title">Who Goes First?</h3>
-                <p>Games night turn picker</p>
-                <span class="status">Coming soon</span>
-              </div>
-            </div>
-            <p>
-              Every board game starts with the same argument. Tap the screen, watch
-              the wheel spin, and find out who’s going first, fair and square.
-              Regulars are remembered, guests are added in a tap, and names and
-              photos never leave your phone. Coming soon to the App Store and Google Play.
-            </p>
-            <!-- Store links go in this list once the listings are live:
-                 App Store   https://apps.apple.com/gb/app/id6818905556
-                 Google Play https://play.google.com/store/apps/details?id=com.gtapp.whogoesfirst -->
-            <ul class="links" aria-label="Who Goes First? pages">
-              <li><a href="who-goes-first/">About the app</a></li>
-              <li><a href="who-goes-first/support.html">Support</a></li>
-              <li><a href="who-goes-first/privacy.html">Privacy policy</a></li>
-            </ul>
-          </article>
-
-          <article class="app" aria-labelledby="pulse-title">
-            <div class="app-head">
-              <img class="app-icon" src="pulse/icon.png" alt="" width="72" height="72">
-              <div>
-                <h3 id="pulse-title">Pulse</h3>
-                <p>A rhythm game where every song is a story</p>
-                <span class="status">Coming to the stores</span>
-              </div>
-            </div>
-            <p>
-              Fifteen original songs in five packs, each playing over its own
-              hand-made scene. Targets close in on the beat: tap, hold, double-tap
-              and follow light trails in time with the music, on Easy, Normal or Hard.
-            </p>
-            <p>
-              Electric Dreams is free; buy any other song on its own or a whole pack.
-              No adverts, no timers, no subscriptions. Achievements and a leaderboard
-              for every song through Game Center and Google Play Games, and it plays offline.
-            </p>
-            <ul class="links" aria-label="Pulse pages">
-              <li><a href="pulse/">About the game</a></li>
-              <li><a href="pulse/support/">Support</a></li>
-              <li><a href="pulse/privacy/">Privacy policy</a></li>
-            </ul>
-          </article>
-        </div>
+        <div class="section-line"><h2 id="apps-title">Made by GT-Apps</h2><span class="eyebrow">01 / Selected work</span></div>
+        <article class="featured-game">
+          <a class="feature-image" href="pulse/" aria-label="Explore Pulse"><img src="pulse/images/key-art.webp" alt="Pulse: neon skies, papercraft stories and a skate-park summer" width="1920" height="1080" fetchpriority="high"></a>
+          <div class="feature-copy"><div><p class="eyebrow">Rhythm / iOS &amp; Android</p><h3>Every song is a story.</h3><p>Meet Pulse. Fifteen original songs. Five distinct worlds.<br>A rhythm game that lets the music lead.</p></div><a class="button" href="pulse/">Discover Pulse <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="secondary-game"><img src="who-goes-first/icon.png" alt="" width="80" height="80"><div><p class="eyebrow">For your next games night</p><h3>Who Goes First?</h3><p>A little less arguing. A little more playing. Your games-night turn picker.</p><span class="status">Coming soon</span></div><a class="text-link" href="who-goes-first/">Meet the app <span aria-hidden="true">↗</span></a></article>
       </div>
     </section>
-
     <section id="about" class="about" aria-labelledby="about-title">
       <div class="wrap">
-        <p class="eyebrow">About</p>
-        <h2 id="about-title">A one-person studio</h2>
+        <p class="eyebrow">02 / Behind the studio</p>
+        <h2 id="about-title">One person.<br>Every little detail.</h2>
         <p>
           GT-Apps is a solo developer with a lifelong passion for mobile games and
           gaming. Every game and app is designed, built and supported in-house.
@@ -119,7 +70,7 @@
 
     <section id="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <p class="eyebrow">Contact</p>
+        <p class="eyebrow">03 / Say hello</p>
         <h2 id="contact-title">Get in touch</h2>
 
         <div class="contact-grid">
