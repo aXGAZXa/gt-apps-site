@@ -79,8 +79,9 @@ It also flags any gt-apps.com address: that domain belongs to another company.
 Published as a marked draft on 1 Nov 2026 (Gaz's option B: noindex, unlinked).
 Made a real public page on 8 Dec 2026 on Gaz's approval (T940): the RevenueCat
 revision of the policy (Pulse commit d3c4560d), effective 8 December 2026, no
-noindex, linked from Pulse's card on the home page. The ICO number is "to
-follow" in the policy's own words until it's on the ICO's register.
+noindex, linked from Pulse's card on the home page. ICO registration number
+ZC320977 (confirmed by the ICO, 7 Dec 2026) added to section 1 on 9 Dec 2026;
+the policy's effective date is unchanged. Never publish the ICO security number.
 
 To change it: change the policy in the Pulse repo and commit it there, rebuild
 here, check the page and that the script reports no placeholders, commit
