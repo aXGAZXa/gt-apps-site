@@ -46,9 +46,13 @@ GT Apps and its announced UK price is free with ads / £3.99 one-off Remove ads.
 ## Pulse policy
 
 The policy text remains sourced from `F:/Pulse/docs/legal/privacy-policy.md`.
-Gaz explicitly preserved the currently published text during T950; only its
-navigation, footer and metadata changed. Changes to policy content need to be
-reconciled in the Pulse repository before rebuilding:
+The initial T950 review preserved the policy text. Gaz subsequently approved four
+corrections at 18:13 on 9 December 2026: local progress/platform sharing,
+pseudonymous RevenueCat identifiers, purchase entitlement references and startup
+purchase checks. These were published from the release-905 public handoff,
+preserving the established effective date of 8 December 2026, ICO number and
+shared navigation/footer. Changes to policy content need to be reconciled in the
+Pulse repository before rebuilding:
 
 ```text
 python _tools/build-pulse-privacy.py F:/Pulse/docs/legal/privacy-policy.md --effective "8 December 2026"
