@@ -39,6 +39,8 @@
 .pulse-intro h1 { font-size: clamp(3.8rem, 7vw, 6.3rem); }
 .pulse-intro > p:last-child { color: var(--muted); }
 .pulse-art img { width: 100%; height: auto; display: block; }
+.pulse-trailer { padding-top: 2rem; }
+.pulse-trailer iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--rule); }
 .release-bar { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding-block: 1.8rem 3rem; }
 .release-bar > p { font-size: .85rem; color: var(--muted); }
 .store-badges { display: flex; gap: .8rem; flex-wrap: wrap; }

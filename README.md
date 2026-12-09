@@ -133,6 +133,11 @@ Coming soon placeholders, deliberately inactive until the listings are live.
 At launch replace them with official store badges and the real app URLs;
 never link to guessed IDs. YouTube points to `https://www.youtube.com/@PulseGTApp`.
 
+The official trailer (`hnV8d7WoIqQ`) sits below Pulse's key art in a responsive
+16:9, lazy-loaded iframe with an accessible title. It uses YouTube's
+privacy-enhanced `youtube-nocookie.com` embed; the Pulse page's CSP permits
+that origin for frames. It does not autoplay.
+
 Targeted checks: `python -m unittest discover -s tests/site -v` verifies the
 15-route deploy contract, local resources/anchors and listening destinations.
 `tests/` is excluded from GitHub Pages. Preview at desktop and phone widths

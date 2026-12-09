@@ -13,10 +13,12 @@ class References(HTMLParser):
         super().__init__()
         self.urls = []
         self.ids = set()
+        self.elements = []
         self.feed(html)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        self.elements.append((tag, attrs))
         if 'id' in attrs:
             self.ids.add(attrs['id'])
         for name in ('href', 'src'):
@@ -25,6 +27,19 @@ class References(HTMLParser):
 
 
 class SiteRoutes(unittest.TestCase):
+    def test_trailer_is_accessible_lazy_and_allowed_by_page_policy(self):
+        page = References((ROOT / 'pulse/index.html').read_text(encoding='utf-8'))
+        frames = [attrs for tag, attrs in page.elements if tag == 'iframe']
+        self.assertEqual(1, len(frames))
+        self.assertEqual('https://www.youtube-nocookie.com/embed/hnV8d7WoIqQ', frames[0]['src'])
+        self.assertEqual('lazy', frames[0]['loading'])
+        self.assertEqual('Pulse GT | Official Trailer', frames[0]['title'])
+        policy = next(attrs['content'] for tag, attrs in page.elements
+                      if tag == 'meta' and attrs.get('http-equiv') == 'Content-Security-Policy')
+        directives = dict(part.strip().split(' ', 1) for part in policy.split(';') if part.strip())
+        self.assertEqual('https://www.youtube-nocookie.com', directives['frame-src'])
+        self.assertIn('ZC320977', (ROOT / 'pulse/privacy/index.html').read_text(encoding='utf-8'))
+
     def test_deploy_contract_and_listen_route_exist(self):
         deploy = (ROOT / 'tools/deploy/live/deploy.sh').read_text(encoding='utf-8')
         routes = re.search(r'MUST_WORK=\((.*?)\)', deploy, re.S)[1].split()
