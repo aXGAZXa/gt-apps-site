@@ -73,15 +73,17 @@ class SiteRoutes(unittest.TestCase):
                     if url.fragment:
                         self.assertIn(unquote(url.fragment), References(target.read_text(encoding='utf-8')).ids)
 
-    def test_listen_links_are_album_destinations_and_apple_is_pending(self):
+    def test_listen_links_are_album_destinations(self):
         html = (ROOT / 'pulse/listen/index.html').read_text(encoding='utf-8')
         external = [url for url in References(html).urls if url.startswith('https://') and 'gt-apps.co.uk' not in url]
         self.assertEqual({
             'https://open.spotify.com/album/0b5LZHPErWqw8YqTcJeVSQ',
             'https://music.youtube.com/playlist?list=OLAK5uy_nw3wX9CBQz6rw0-u9ccmbsqdwecOKLhI4',
             'https://music.amazon.co.uk/albums/B0HV74SMR5',
+            'https://music.apple.com/album/pulse-soundtrack/6845272167',
+            'https://music.apple.com/album/pulse-soundtrack/6845272167?app=itunes',
         }, set(external))
-        self.assertEqual(2, html.count('Coming soon'))
+        self.assertNotIn('Coming soon', html)
         self.assertNotRegex(html.lower(), r'\bbuy\b|\bpurchase\b')
 
     def test_public_pages_share_company_details_and_unique_metadata(self):
